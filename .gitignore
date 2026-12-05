@@ -28,3 +28,7 @@ AGENTS.md
 SESSION_SUMMARY.md
 
 .env
+
+# pnpm trên server (sinh từ package-lock.json khi deploy)
+pnpm-lock.yaml
+pnpm-workspace.yaml
