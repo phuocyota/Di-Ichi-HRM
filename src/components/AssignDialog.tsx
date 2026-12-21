@@ -8,6 +8,7 @@ import {
   type WorkEmployee,
   type WorkShift,
 } from '../services/workShifts.ts'
+import WeekNotice from './WeekNotice.tsx'
 
 export type AssignmentSeed = { shiftId: string; date: string; employee?: WorkEmployee }
 
@@ -86,6 +87,7 @@ export default function AssignDialog({ branchName, shifts, employees, days, exis
       <form className="assign-form" onSubmit={submit}>
         <fieldset className="assign-fields" aria-label="Thông tin phân lịch" disabled={saving}>
           {branchName && <p className="assign-branch"><strong>Chi nhánh</strong> {branchName}</p>}
+          <WeekNotice days={days} assigning />
           <fieldset className="assign-days">
             <legend>Ngày làm việc</legend>
             <div className="assign-chips">

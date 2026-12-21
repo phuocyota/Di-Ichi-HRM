@@ -9,6 +9,7 @@ import EmployeeDirectory from '../components/EmployeeDirectory.tsx'
 import EmployeeCredentialsDialog from '../components/EmployeeCredentialsDialog.tsx'
 import HrmLayout, { type HrmView } from '../components/HrmLayout.tsx'
 import ShiftManagement from '../components/ShiftManagement.tsx'
+import WeekNotice from '../components/WeekNotice.tsx'
 import WorkDirectory from '../components/WorkDirectory.tsx'
 import WorkOverview from '../components/WorkOverview.tsx'
 import WorkTimeGrid from '../components/WorkTimeGrid.tsx'
@@ -218,6 +219,7 @@ export default function WorkSchedulePage({ session, onLogout }: { session: HrmSe
     setSearch('')
     setDialog(null)
     setSelected(null)
+    setWeek(weekStart(todayVn()))
     setBranchId(next)
   }
 
@@ -667,6 +669,7 @@ export default function WorkSchedulePage({ session, onLogout }: { session: HrmSe
             <button type="button" aria-label="Tuần sau" onClick={() => setWeek(addDays(week, 7))}>›</button>
             <button type="button" onClick={() => setWeek(weekStart(today))}>Tuần này</button>
           </div>
+          <WeekNotice days={days} />
           {branchPicker}
         </div>
         {snapshot && (

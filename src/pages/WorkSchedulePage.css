@@ -92,6 +92,7 @@
   color: var(--hrm-muted);
 }
 
+.hrm-message-warning { color: #92400e; border-color: #fcd34d; background: #fffbeb; font-weight: 600; }
 .hrm-message-error { color: #9f1239; border-color: #fecdd3; background: #fff1f2; }
 .hrm-message-success { color: #067647; border-color: #a6f4c5; background: #ecfdf3; }
 
