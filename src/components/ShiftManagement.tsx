@@ -80,7 +80,7 @@ export default function ShiftManagement({ snapshot, branchName, branchPicker, ca
                 <header>
                   <h3 id={`shift-${shift.id}`}>{shift.name || 'Ca bổ sung'}</h3>
                   {isNew && (
-                    <button type="button" aria-label={`Bỏ ca chưa lưu ${index + 1}`} onClick={() => update(shifts.filter((item) => item.id !== shift.id))}>Bỏ</button>
+                    <button className="danger" type="button" aria-label={`Bỏ ca chưa lưu ${index + 1}`} onClick={() => update(shifts.filter((item) => item.id !== shift.id))}>Bỏ</button>
                   )}
                 </header>
                 {!fixed && (

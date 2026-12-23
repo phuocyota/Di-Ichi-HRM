@@ -11,9 +11,9 @@
   background: #f8fafc;
 }
 .hrm-attendance-filters .hrm-people-field:first-child { flex: 1 1 220px; max-width: 320px; }
-.hrm-attendance-filters input[type='date'] { min-height: 38px; }
+.hrm-attendance-filters input[type='date'] { min-height: var(--control-height); }
 .hrm-attendance-quick { display: flex; flex-wrap: wrap; gap: 6px; }
-.hrm-attendance-quick button { min-height: 38px; }
+.hrm-attendance-quick button { min-height: var(--control-height); }
 
 .hrm-directory-table.hrm-attendance-table { min-width: 880px; }
 .hrm-attendance-table :is(th, td) { padding: 10px 14px; vertical-align: top; }

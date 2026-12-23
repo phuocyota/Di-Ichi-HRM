@@ -1,0 +1,55 @@
+/* Hiệu ứng chung của các cổng Di-Ichi. Chỉ chạy khi thiết bị không bật "giảm chuyển động". */
+@keyframes fx-rise { from { opacity: 0; translate: 0 10px; } }
+@keyframes fx-fade { from { opacity: 0; } }
+@keyframes fx-pop { from { opacity: 0; scale: .96; translate: 0 8px; } }
+@keyframes fx-slide-in { from { translate: -100% 0; } }
+@keyframes fx-badge { 0% { scale: 0; } 70% { scale: 1.2; } }
+@keyframes fx-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes fx-loading { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --fx-fast: 140ms;
+    --fx-base: 240ms;
+    --fx-slow: 420ms;
+    --fx-ease: cubic-bezier(.2, .8, .2, 1);
+  }
+
+  /* Vào trang. "backwards" để không giữ transform, tránh lệch phần tử position: fixed bên trong. */
+  .hrm-main > :not(dialog) { animation: fx-rise var(--fx-base) var(--fx-ease) backwards; }
+
+  /* Nhóm thẻ hiện lần lượt. */
+  .hrm-stats > *,
+  .hrm-overview-panels > * { animation: fx-rise var(--fx-slow) var(--fx-ease) backwards; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(2) { animation-delay: 45ms; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(3) { animation-delay: 90ms; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(4) { animation-delay: 135ms; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(5) { animation-delay: 180ms; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(6) { animation-delay: 225ms; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(7) { animation-delay: 270ms; }
+  :is(.hrm-stats, .hrm-overview-panels) > :nth-child(n + 8) { animation-delay: 315ms; }
+
+  .hrm-overview-bar { animation: fx-reveal 700ms var(--fx-ease) backwards; }
+
+  /* Nút, menu, liên kết. */
+  #root :is(button, a):not(.fixed, .absolute) {
+    transition: background-color var(--fx-fast), color var(--fx-fast), border-color var(--fx-fast), box-shadow var(--fx-base) var(--fx-ease), scale var(--fx-fast) var(--fx-ease), translate var(--fx-base) var(--fx-ease);
+  }
+  #root button:not(:disabled, .fixed, .absolute):active { scale: .97; }
+  button:is(.primary, .login-submit, .assign-save, .hrm-add):not(.danger):enabled:hover { box-shadow: 0 6px 16px rgb(250 200 0 / .32); }
+  :is(button, a) > :is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-right, .lucide-refresh-cw) {
+    transition: translate var(--fx-base) var(--fx-ease), rotate var(--fx-slow) var(--fx-ease);
+  }
+  :is(button, a):hover > :is(.lucide-arrow-right, .lucide-chevron-right) { translate: 3px 0; }
+  :is(button, a):hover > .lucide-arrow-up-right { translate: 2px -2px; }
+  :is(button, a):hover > .lucide-refresh-cw { rotate: 120deg; }
+
+  /* Hộp thoại, menu nổi, menu trượt trên điện thoại. */
+  .assign-dialog[open]::backdrop,
+  .hrm-drawer[open]::backdrop { animation: fx-fade var(--fx-base) ease-out backwards; }
+  .assign-dialog[open],
+  .login-card { animation: fx-pop var(--fx-base) var(--fx-ease) backwards; }
+  .hrm-drawer[open] { animation: fx-slide-in var(--fx-base) var(--fx-ease) backwards; }
+
+  :is(tbody tr) { transition: background-color var(--fx-fast); }
+}

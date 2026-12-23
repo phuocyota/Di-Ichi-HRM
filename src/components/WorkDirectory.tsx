@@ -265,7 +265,7 @@ export default function WorkDirectory({
                         <div className="hrm-directory-actions">
                           <button type="button" aria-label={`Sửa hồ sơ của ${person.name}`} disabled={Boolean(retiring)} onClick={() => void openTeacherForm(person)}>Sửa</button>
                           {value === 'active' && (
-                            <button type="button" aria-label={`Cho ${person.name} nghỉ việc`} disabled={Boolean(retiring)} onClick={() => void retireTeacher(person)}>
+                            <button className="danger" type="button" aria-label={`Cho ${person.name} nghỉ việc`} disabled={Boolean(retiring)} onClick={() => void retireTeacher(person)}>
                               {retiring === person.id ? 'Đang xử lý…' : 'Cho nghỉ việc'}
                             </button>
                           )}

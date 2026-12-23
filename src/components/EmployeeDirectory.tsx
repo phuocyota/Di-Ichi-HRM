@@ -117,7 +117,7 @@ export default function EmployeeDirectory({ today, employees, assignments, uncla
                       <button type="button" aria-label={`Sửa hồ sơ của ${employee.name}`} disabled={editDisabled} onClick={() => onEdit(employee)}>Sửa</button>
                     )}
                     {onDeactivate && (
-                      <button type="button" aria-label={`Cho ${employee.name} nghỉ việc`} disabled={Boolean(deactivatingId)} onClick={() => onDeactivate(employee)}>
+                      <button className="danger" type="button" aria-label={`Cho ${employee.name} nghỉ việc`} disabled={Boolean(deactivatingId)} onClick={() => onDeactivate(employee)}>
                         {deactivatingId === employee.id ? 'Đang xử lý…' : 'Cho nghỉ việc'}
                       </button>
                     )}
