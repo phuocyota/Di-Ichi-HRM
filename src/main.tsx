@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import './motion.css'
 import './colors.css'
+import './typography.css'
 import { consumeSsoHandoff } from './services/ssoHandoff.ts'
 
 consumeSsoHandoff()

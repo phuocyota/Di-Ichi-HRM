@@ -20,8 +20,8 @@
 .hrm-attendance-person, .hrm-attendance-time { display: grid; gap: 2px; }
 .hrm-attendance-time { font-variant-numeric: tabular-nums; }
 .hrm-attendance-person small { color: #667085; font-weight: 500; }
-.hrm-attendance-warn { color: #b45309; font-size: 12px; font-weight: 600; }
-.hrm-attendance-source { display: block; margin-top: 4px; color: #667085; font-size: 12px; }
+.hrm-attendance-warn { color: #b45309; font-size: 14px; font-weight: 600; }
+.hrm-attendance-source { display: block; margin-top: 4px; color: #667085; font-size: 14px; }
 
 .hrm-attendance-status {
   display: inline-block;
@@ -30,7 +30,7 @@
   border-radius: 999px;
   background: #f8fafc;
   color: #475569;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
 }
