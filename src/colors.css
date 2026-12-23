@@ -1,0 +1,51 @@
+/* Bảng màu theo di-ichi.edu.vn: cam chủ đạo, vàng nhấn, mỗi mục một tông riêng. */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 1) { --c: #d63f00; --c-bg: #ffeddd; } /* cam */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 2) { --c: #2563eb; --c-bg: #e3edff; } /* xanh dương */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 3) { --c: #047857; --c-bg: #dcf7ea; } /* xanh lá */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 4) { --c: #7c3aed; --c-bg: #eee7ff; } /* tím */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 5) { --c: #db2777; --c-bg: #fde6f1; } /* hồng */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 6) { --c: #0e7490; --c-bg: #d9f5fb; } /* xanh ngọc */
+:is(.hrm-nav > button, .hrm-stats > div):nth-child(7n + 7) { --c: #a15c00; --c-bg: #fff3c4; } /* vàng */
+
+/* Nút chính: chuyển sắc cam như nút "Đăng ký học". */
+:is(button.primary:not(.danger), .login-submit, .hrm-main .hrm-add, .assign-form .assign-save):not(:disabled, :hover) { background-image: linear-gradient(90deg, #f54900, #d63f00); }
+
+/* Menu: biểu tượng nhiều màu, mục đang chọn là khối cam. */
+.hrm-nav .hrm-nav-icon { color: var(--c); background: var(--c-bg); border-radius: 9px; }
+#root .hrm-schedule .hrm-nav button[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(90deg, #f54900, #d63f00);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgb(245 73 0 / .25);
+}
+#root .hrm-nav [aria-current="page"] .hrm-nav-icon { color: #fff; background: rgb(255 255 255 / .2); }
+
+/* Thẻ số liệu: nền nhuộm màu, biểu tượng khối đậm. */
+#root .hrm-stats > div {
+  border-color: color-mix(in srgb, var(--c) 22%, white);
+  background: linear-gradient(135deg, var(--c-bg), #fff 75%);
+}
+#root .hrm-stats .hrm-stat-icon { color: #fff; background: var(--c); border-color: transparent; }
+
+/* Thẻ đăng nhập: dải màu thương hiệu phía trên. */
+.login-card { background-image: linear-gradient(90deg, #f54900, #fac800, #10b981, #2563eb, #7c3aed); background-size: 100% 5px; background-repeat: no-repeat; }
+
+#root .hrm-page-header { background: linear-gradient(100deg, #fff 45%, #ffeddd 80%, #fff3c4); }
+
+/* Nền trang: mảng màu loang như di-ichi.edu.vn và họa tiết tổ ong (con ong trong logo). */
+body:has(.hrm-schedule) { background: transparent; }
+#root .hrm-schedule { background: transparent; }
+body:has(.hrm-schedule)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22112%22%20height%3D%22194%22%20viewBox%3D%220%200%20112%20194%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f54900%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M56%201l55%2032v64l-55%2032L1%2097V33z%22%2F%3E%3Cpath%20d%3D%22M56%20129v64M1%2097l-55%2032M111%2097l55%2032%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 0 0 / 84px auto,
+    radial-gradient(46vw 46vw at 100% 0%, rgb(255 184 0 / .3), transparent 70%),
+    radial-gradient(42vw 42vw at 22% 12%, rgb(255 105 0 / .17), transparent 70%),
+    radial-gradient(44vw 44vw at 100% 100%, rgb(124 58 237 / .15), transparent 70%),
+    radial-gradient(44vw 44vw at 18% 100%, rgb(37 99 235 / .15), transparent 70%),
+    #fffaf4;
+}

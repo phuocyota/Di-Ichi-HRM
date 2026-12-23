@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import './motion.css'
+import './colors.css'
 import { consumeSsoHandoff } from './services/ssoHandoff.ts'
 
 consumeSsoHandoff()

@@ -9,13 +9,13 @@
   --card-radius: 16px;
   --card-shadow: 0 1px 2px rgb(7 20 43 / 4%), 0 4px 16px rgb(7 20 43 / 4%);
   --navy: #07142b;
-  --accent: #fac800;
-  --accent-hover: #edb200;
-  --accent-text: #874b00;
-  --accent-soft: #fefce8;
-  --accent-strong: #fef9c2;
-  --accent-border: #ffe02a;
-  --focus-ring: rgb(237 178 0 / 45%);
+  --accent: #f54900;
+  --accent-hover: #d63f00;
+  --accent-text: #b93600;
+  --accent-soft: #fff7ed;
+  --accent-strong: #ffedd5;
+  --accent-border: #fed7aa;
+  --focus-ring: rgb(255 105 0 / 35%);
   --link: var(--accent-text);
   --on-danger: #fff;
   --danger: #c62828;
@@ -85,7 +85,7 @@ input { accent-color: var(--accent); }
 button:is(.primary, .login-submit, .assign-save, .hrm-add) {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--navy);
+  color: #fff;
 }
 button:is(.primary, .login-submit, .assign-save, .hrm-add):enabled:hover {
   background: var(--accent-hover);

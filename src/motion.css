@@ -36,7 +36,7 @@
     transition: background-color var(--fx-fast), color var(--fx-fast), border-color var(--fx-fast), box-shadow var(--fx-base) var(--fx-ease), scale var(--fx-fast) var(--fx-ease), translate var(--fx-base) var(--fx-ease);
   }
   #root button:not(:disabled, .fixed, .absolute):active { scale: .97; }
-  button:is(.primary, .login-submit, .assign-save, .hrm-add):not(.danger):enabled:hover { box-shadow: 0 6px 16px rgb(250 200 0 / .32); }
+  button:is(.primary, .login-submit, .assign-save, .hrm-add):not(.danger):enabled:hover { box-shadow: 0 6px 16px rgb(245 73 0 / .3); }
   :is(button, a) > :is(.lucide-arrow-right, .lucide-arrow-up-right, .lucide-chevron-right, .lucide-refresh-cw) {
     transition: translate var(--fx-base) var(--fx-ease), rotate var(--fx-slow) var(--fx-ease);
   }
